@@ -1,0 +1,14 @@
+{
+  "name": "yt-audio-backend",
+  "version": "1.0.0",
+  "description": "Helper service for YT Audio Downloader Chrome extension using yt-dlp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Audio Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#ff0000"/>
+          <path d="M10 8.64L15.27 12 10 15.36V8.64z" fill="#fff"/>
+        </svg>
+        <span class="logo-text">YT Audio DL</span>
+      </div>
+      <div class="version">v1.0</div>
+    </header>
+
+    <!-- Not-on-YouTube state -->
+    <div id="not-yt-view" class="view hidden">
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="#555"/>
+        </svg>
+        <p>Navigate to a <span class="yt-red">YouTube video</span> page to use this extension.</p>
+      </div>
+    </div>
+
+    <!-- Loading state -->
+    <div id="loading-view" class="view">
+      <div class="loading-wrap">
+        <div class="spinner"></div>
+        <span class="loading-text">Fetching video info…</span>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-view" class="view hidden">
+      <div class="error-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff4444">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        <p id="error-msg">Something went wrong.</p>
+      </div>
+      <button class="btn-retry" id="btn-retry">↺ Retry</button>
+    </div>
+
+    <!-- Main UI -->
+    <div id="main-view" class="view hidden">
+
+      <!-- Video info -->
+      <div class="video-card">
+        <img id="thumbnail" class="thumbnail" src="" alt="Thumbnail" />
+        <div class="video-meta">
+          <p id="video-title" class="video-title"></p>
+          <p id="video-duration" class="video-duration"></p>
+        </div>
+      </div>
+
+      <!-- Format selector -->
+      <div class="section">
+        <label class="section-label">Format</label>
+        <div class="toggle-group" id="format-toggle">
+          <button class="toggle-btn active" data-value="mp3">MP3</button>
+          <button class="toggle-btn" data-value="wav">WAV</button>
+        </div>
+      </div>
+
+      <!-- Pitch control -->
+      <div class="section">
+        <div class="pitch-header">
+          <label class="section-label">Pitch Shift</label>
+          <div class="pitch-badge" id="pitch-badge">0 st</div>
+        </div>
+        <div class="slider-wrap">
+          <span class="slider-label">−12</span>
+          <input
+            type="range"
+            id="pitch-slider"
+            class="pitch-slider"
+            min="-12"
+            max="12"
+            value="0"
+            step="1"
+          />
+          <span class="slider-label">+12</span>
+        </div>
+        <div class="pitch-notes" id="pitch-notes">Original pitch</div>
+      </div>
+
+      <!-- Download button -->
+      <button class="btn-download" id="btn-download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zm-14 9v2h14v-2H5z"/>
+        </svg>
+        <span id="btn-download-label">Download</span>
+      </button>
+
+      <!-- Progress -->
+      <div class="progress-wrap hidden" id="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">Processing…</span>
+      </div>
+
+      <!-- Success toast -->
+      <div class="toast" id="toast"></div>
+
+    </div><!-- /main-view -->
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
